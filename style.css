@@ -1,0 +1,155 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ================== LOGIN PAGE ================== */
+.login-container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+}
+
+.login-container label {
+    float: left;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #2d89ff;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 10px;
+    background: #2d89ff;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.login-container button:hover {
+    background: #1f6bdb;
+}
+
+#loginMsg {
+    color: red;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ================== DASHBOARD ================== */
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.container h1 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #2d89ff;
+    color: white;
+    padding: 12px;
+    font-size: 15px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background: #f2f7ff;
+}
+
+/* ================== BUTTON HAPUS ================== */
+.btn-hapus {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-hapus:hover {
+    background: #c0392b;
+}
+
+/* ================== RESPONSIVE ================== */
+@media(max-width: 600px){
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 6px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+/*logo kampus*/
+.logo {
+    width: 120px;
+    display: block;
+    margin: 0 auto 20px;
+}
+/*logout button*/
+.btn-logout {
+    background: red;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    float: right;
+}
+
+.btn-logout:hover {
+    opacity: 0.8;
+}
+

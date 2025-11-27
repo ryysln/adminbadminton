@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin UKM Badminton</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<section id="loginPage" class="login-container">
+
+    <!-- LOGO LOGIN -->
+    <img src="logoukim.png" alt="Logo UKM" class="logo">
+
+    <h2>Login Admin</h2>
+
+    
+
+    <form id="formLogin">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username">
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+
+        <button type="submit">Login</button>
+    </form>
+  
+    <p id="loginMsg"></p>
+</section>
+
+
+<!-- ================= DASHBOARD PAGE ================= -->
+<section id="dashboardPage" class="container" style="display:none;">
+
+    <!-- LOGO DASHBOARD -->
+    <img src="logoukim.png" alt="Logo UKM" class="logo">
+<button id="logoutBtn" class="btn-logout">Logout</button>
+
+    <h1>Dashboard Admin — UKM Badminton</h1>
+
+
+
+    <h2>Daftar Pendaftar</h2>
+
+    <table>
+    <thead>
+        <tr>
+            <th>Nama</th>
+            <th>NIM</th>
+            <th>Prodi</th>
+            <th>Jenis Kelamin</th>
+            <th>WhatsApp</th>
+            <th>Alasan</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+
+    <tbody id="dataPendaftar"></tbody>
+</table>
+
+</section>
+
+
+<script>
+// =============== LOGIN SYSTEM ===============
+document.getElementById("formLogin").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let user = username.value;
+    let pass = password.value;
+
+    if (user === "Reinaldo Solon" && pass === "12155201230090"){
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboardPage").style.display = "block";
+        loadData();
+    } else {
+        document.getElementById("loginMsg").innerHTML = "Username atau password salah!";
+    }
+});
+
+
+
+
+// =============== LOAD DATA PENDAFTAR ===============
+function loadData() {
+    let data = JSON.parse(localStorage.getItem("pendaftarBadminton")) || [];
+    let tbody = document.getElementById("dataPendaftar");
+    tbody.innerHTML = "";
+
+    data.forEach((m, index) => {
+        let row = `
+            <tr>
+                <td>${m.nama}</td>
+                <td>${m.nim}</td>
+                <td>${m.prodi}</td>
+                <td>${m.jk}</td>
+                <td>${m.wa}</td>
+                <td>${m.alasan}</td>
+                <td><button class="btn-hapus" onclick="hapusData(${index})">Hapus</button></td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+}
+
+
+// =============== HAPUS DATA =================
+function hapusData(index) {
+    let data = JSON.parse(localStorage.getItem("pendaftarBadminton")) || [];
+
+    if (confirm("Yakin ingin menghapus data ini?")) {
+        data.splice(index, 1);
+        localStorage.setItem("pendaftarBadminton", JSON.stringify(data));
+        loadData();
+    }
+}
+// =============== LOGOUT =================
+document.getElementById("logoutBtn").addEventListener("click", function() {
+    // sembunyikan dashboard, tampilkan login
+    document.getElementById("dashboardPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+
+    // kosongkan input form login
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+});
+
+</script>
+
+
+</body>
+</html>
